@@ -1,0 +1,67 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        Dictionary<string, string> diccionario = new Dictionary<string, string>()
+        {
+            {"día","day"},
+            {"ojo","eye"},
+            {"mundo","world"},
+            {"vida","life"},
+            {"persona","person"},
+            {"tiempo","time"},
+            {"mano","hand"},
+            {"mujer","woman"},
+            {"trabajo","work"},
+            {"lugar","place"}
+        };
+
+        int opcion;
+
+        do
+        {
+            Console.WriteLine("\n=========== MENÚ ===========");
+            Console.WriteLine("1. Traducir frase");
+            Console.WriteLine("2. Agregar palabra");
+            Console.WriteLine("0. Salir");
+            Console.Write("Seleccione: ");
+            opcion = int.Parse(Console.ReadLine());
+
+            switch (opcion)
+            {
+                case 1:
+                    Console.Write("Ingrese frase: ");
+                    string frase = Console.ReadLine().ToLower();
+
+                    string[] palabras = frase.Split(' ');
+
+                    for (int i = 0; i < palabras.Length; i++)
+                    {
+                        if (diccionario.ContainsKey(palabras[i]))
+                        {
+                            palabras[i] = diccionario[palabras[i]];
+                        }
+                    }
+
+                    Console.WriteLine("Traducción:");
+                    Console.WriteLine(string.Join(" ", palabras));
+                    break;
+
+                case 2:
+                    Console.Write("Palabra en español: ");
+                    string esp = Console.ReadLine().ToLower();
+
+                    Console.Write("Traducción en inglés: ");
+                    string ing = Console.ReadLine().ToLower();
+
+                    diccionario[esp] = ing;
+                    Console.WriteLine("Palabra agregada.");
+                    break;
+            }
+
+        } while (opcion != 0);
+    }
+}
